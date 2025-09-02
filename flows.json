@@ -1,1 +1,150 @@
-[]
+[
+    {
+        "id": "9ae2d68287e688be",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "317c109c9a19ebb8",
+        "type": "mqtt-broker",
+        "name": "MyBroker",
+        "broker": "192.168.254.133",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ds18b20-inject",
+        "type": "inject",
+        "z": "9ae2d68287e688be",
+        "name": "Read Temp Every 10s",
+        "props": [],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "x": 260,
+        "y": 140,
+        "wires": [
+            [
+                "ds18b20-node"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt-temp-out",
+        "type": "mqtt out",
+        "z": "9ae2d68287e688be",
+        "name": "Publish Temp to MQTT",
+        "topic": "sensors/pi1/temp",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "317c109c9a19ebb8",
+        "x": 690,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "current-inject",
+        "type": "inject",
+        "z": "9ae2d68287e688be",
+        "name": "Read Current Every 10s",
+        "props": [],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "x": 270,
+        "y": 200,
+        "wires": [
+            [
+                "current-function"
+            ]
+        ]
+    },
+    {
+        "id": "current-function",
+        "type": "function",
+        "z": "9ae2d68287e688be",
+        "name": "Fake Current",
+        "func": "// Replace this with your actual current sensor reading\nmsg.topic = \"sensors/pi1/current\";\nmsg.payload = 0.5 + Math.random();\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 200,
+        "wires": [
+            [
+                "mqtt-current-out"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt-current-out",
+        "type": "mqtt out",
+        "z": "9ae2d68287e688be",
+        "name": "Publish Current to MQTT",
+        "topic": "sensors/pi1/current",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "317c109c9a19ebb8",
+        "x": 690,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ds18b20-node",
+        "type": "rpi-ds18b20",
+        "z": "9ae2d68287e688be",
+        "topic": "",
+        "array": false,
+        "name": "DS18B20 Sensor",
+        "x": 470,
+        "y": 140,
+        "wires": [
+            [
+                "mqtt-temp-out"
+            ]
+        ]
+    }
+]
